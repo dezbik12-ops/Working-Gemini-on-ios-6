@@ -35,6 +35,3 @@ To use this client, you need your own **Google Gemini API key**.
 Depending on how you run the client:
 
 - **In the iOS 6 App:** Open the app on your device, and paste your `AIza...` key into the **API Key** field (along with your proxy/relay URL if required), then tap **Save**.
-- **In the Proxy / Relay Server (if self-hosting):** Open your `.env` or configuration file (`config.json` / `.env`) in the server directory and set:
-  ```env
-  
