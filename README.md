@@ -12,6 +12,8 @@ An unofficial Gemini AI client built for legacy 32-bit Apple devices running iOS
 
 This project has only been tested on a limited set of devices and configurations. Because vintage iOS 6 hardware, jailbreak setups, and firmware states vary widely, **bugs, crashes, UI glitches, network timeouts, or unexpected behavior may occur** on your specific device.
 
+Already tested on Iphone 4 Ios 6.1.2 and Iphone 4s Ios 6.1.3
+
 If something breaks on a device that was not thoroughly tested, it may require manual troubleshooting, proxy adjustments, or code changes on your end.
 
 ## Disclaimer & Liability Waiver
