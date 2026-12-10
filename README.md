@@ -1,6 +1,6 @@
 # Gemini for iOS 6
 
-An unofficial Gemini AI client built for legacy 32-bit Apple devices running iOS 6. It brings modern conversational AI to vintage hardware—such as the iPhone 4s, iPhone 5, iPad 2, and iPod touch (5th generation)—using a lightweight native interface and a companion proxy/relay workaround for outdated TLS protocols.
+An unofficial Gemini AI client built for legacy 32-bit Apple devices running iOS 6. It brings modern conversational AI to vintage hardware—such as the iPhone 4, iPhone 4s, iPhone 5, iPad 2, and iPod touch (5th generation)—using a lightweight native interface and a companion proxy/relay workaround for outdated TLS protocols.
 
 ## Features
 
@@ -8,20 +8,33 @@ An unofficial Gemini AI client built for legacy 32-bit Apple devices running iOS
 - **Legacy Network Compatibility:** Routes traffic through a relay or proxy to handle modern encryption and API requests.
 - **Low Resource Footprint:** Built for older ARMv7 processors and limited RAM without heavy web views.
 
-## Known Issues & Device Compatibility
+## Tested Devices
 
-This project has only been tested on a limited set of devices and configurations. Because vintage iOS 6 hardware, jailbreak setups, and firmware states vary widely, **bugs, crashes, UI glitches, network timeouts, or unexpected behavior may occur** on your specific device.
+Currently tested on:
 
-Already tested on Iphone 4 Ios 6.1.2 and Iphone 4s Ios 6.1.3
+- **iPhone 4** — iOS 6.1.2
+- **iPhone 4s** — iOS 6.1.3
 
-If something breaks on a device that was not thoroughly tested, it may require manual troubleshooting, proxy adjustments, or code changes on your end.
+Other iOS 6 devices (such as iPhone 5, iPad 2/3/4, or iPod touch 5th generation) have not been extensively tested yet.
 
-## Disclaimer & Liability Waiver
+## Setup & API Key Configuration
 
-**THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.**
+To use this client, you need your own **Google Gemini API key**.
 
-By downloading, installing, compiling, or using this project, you acknowledge and agree that:
+### 1. How to Get a Gemini API Key
 
-- **No Author Liability:** The author(s) and contributor(s) are **not responsible or liable** for any direct, indirect, incidental, special, consequential, or exemplary damages, including—but not limited to—device instability, bootloops, data loss, bricked hardware, corrupted system files, security/TLS risks, API misuse, or unexpected costs/rate limits incurred through your own API keys or proxy/relay servers.
-- **Use at Your Own Risk:** You assume full responsibility for testing, configuring, and running this software on your own hardware and network environment.
-- **Unofficial Project:** This is an independent, non-official enthusiast/educational project and is not affiliated with, endorsed, sponsored, or supported by Google LLC or Apple Inc.
+1. Open [Google AI Studio](https://aistudio.google.com/) in a modern browser and sign in with your Google account.
+2. In the left sidebar (or top menu), click **Get API key**.
+3. Click **Create API key**, select an existing Google Cloud project (or create a new one), and confirm.
+4. Copy the generated key string (it starts with `AIza...`).
+
+> **Security Note:** Never share your API key publicly or commit it to a public GitHub repository.
+
+### 2. How to Add the API Key
+
+Depending on how you run the client:
+
+- **In the iOS 6 App:** Open the app on your device, go to **Settings**, and paste your `AIza...` key into the **API Key** field (along with your proxy/relay URL if required), then tap **Save**.
+- **In the Proxy / Relay Server (if self-hosting):** Open your `.env` or configuration file (`config.json` / `.env`) in the server directory and set:
+  ```env
+  GEMINI_API_KEY=your_api_key_here
